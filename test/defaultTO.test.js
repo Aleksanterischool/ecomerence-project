@@ -1,5 +1,5 @@
 import { expect } from 'chai';
-import defaultTO from '../src/defaultTO.js';
+import defaultTO from '../src/defaultTo.js';
 
 describe('defaultTO.js tests', function() {
 
