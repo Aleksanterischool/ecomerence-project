@@ -1,29 +1,35 @@
 
-name: Unit Tests
+name: Tests and Coverage
 
 on:
   push:
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   test:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get source code
+      - name: Checkout repository
         uses: actions/checkout@v5
 
-      - name: Install Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: '24'
+          node-version: 24
 
       - name: Install dependencies
         run: npm ci
 
-      - name: Run tests and coverage
+      - name: Run coverage
         run: npm run coverage
 
       - name: Send coverage to Coveralls
+        if: always()
         uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+          path-to-lcov: ./coverage/lcov.info

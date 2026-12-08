@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "test": "mocha",
-    "coverage": "c8 --exlcude='.internal/**' mocha"
+    "coverage": "c8 --exclude='src/.internal/**' --reporter=text --reporter=lcov mocha"
   },
   "author": "",
   "license": "MIT",
